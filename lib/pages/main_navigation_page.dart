@@ -1,10 +1,13 @@
-// Mengimpor pustaka antarmuka Material Design utama dari Flutter
+// Mengimpor pustaka dasar antarmuka Flutter Material 3[cite: 23]
 import 'package:flutter/material.dart';
 
-// Mengimpor halaman DashboardPage untuk tab menu pertama (Beranda)
+// Mengimpor layar Tab 0: Beranda & Katalog Produk (Modul M11)[cite: 23]
 import 'dashboard_page.dart';
 
-// MainNavigationPage turunan StatefulWidget: mengelola status tab menu yang aktif
+// Mengimpor layar Tab 3: Profil Toko & Kelola Staf Karyawan (Modul M12)[cite: 23]
+import 'profil_toko_page.dart';
+
+// Widget berstatus untuk mengelola kerangka navigasi bawah (BottomNavigationBar)[cite: 23]
 class MainNavigationPage extends StatefulWidget {
   const MainNavigationPage({super.key});
 
@@ -12,100 +15,99 @@ class MainNavigationPage extends StatefulWidget {
   State<MainNavigationPage> createState() => _MainNavigationPageState();
 }
 
-// Kelas pengelola state dan logika navigasi bawah aplikasi SmartKasir
 class _MainNavigationPageState extends State<MainNavigationPage> {
-  // --- DEKLARASI VARIABEL STATE NAVIGASI ---
-  // Indeks tab yang sedang aktif (nilai awal: 0 = tab Beranda)
+  // Variabel penyimpan indeks tab menu yang sedang aktif dipilih pengguna (default: 0 = Beranda)[cite: 23]
   int _currentIndex = 0;
 
-  // Koleksi layar halaman menu operasional kasir (List of Widget)
+  // Daftar 4 layar menu utama aplikasi SmartKasir yang terhubung ke bilah navigasi[cite: 23]
   final List<Widget> _pages = [
-    const DashboardPage(), // Indeks 0: Dashboard Katalog Kasir
+    // Indeks 0: Tab Beranda (Katalog Produk & Operasi CRUD SQLite)[cite: 23]
+    const DashboardPage(),
+
+    // Indeks 1: Tab Kasir POS (Placeholder antarmuka transaksi penjualan Modul M14)[cite: 23]
     const Center(
       child: Text(
         'Menu 2: Transaksi Kasir POS (Modul M14)',
         style: TextStyle(fontSize: 16),
       ),
-    ), // Indeks 1: POS Kasir
+    ),
+
+    // Indeks 2: Tab Riwayat (Placeholder laporan penjualan & rekap omzet Modul M14)[cite: 23]
     const Center(
       child: Text(
-        'Menu 3: Riwayat Penjualan & Laporan (Modul M12)',
+        'Menu 3: Riwayat Penjualan & Laporan (Modul M14)',
         style: TextStyle(fontSize: 16),
       ),
-    ), // Indeks 2: Riwayat
-    const Center(
-      child: Text(
-        'Menu 4: Profil Toko & Pengaturan (Modul M12)',
-        style: TextStyle(fontSize: 16),
-      ),
-    ), // Indeks 3: Pengaturan
+    ),
+
+    // Indeks 3: Tab Toko (Layar Profil Toko SharedPreferences & Kelola Staf Karyawan M12)[cite: 23]
+    const ProfilTokoPage(),
   ];
 
   @override
   Widget build(BuildContext context) {
-    // Scaffold: pondasi visual penyedia slot halaman dan bilah navigasi bawah
     return Scaffold(
-      // --- PERCABANGAN BERBASIS INDEKS ARRAY (DYNAMIC VIEW SWITCHING) ---
-      // Menampilkan halaman dari list _pages sesuai nilai _currentIndex
+      // Menampilkan widget layar sesuai tab menu yang sedang aktif dipilih pada _currentIndex[cite: 24]
       body: _pages[_currentIndex],
 
-      // Container: pembungkus bilah navigasi bawah dengan efek bayangan
+      // Wadah dekorasi bilah navigasi bawah dengan efek elevasi bayangan halus[cite: 24]
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
           boxShadow: [
-            // Bayangan halus pemisah navigasi bawah dengan konten di atasnya
+            // Memberikan bayangan lembut pemisah visual antara konten body dan bilah navigasi[cite: 24]
             BoxShadow(
-              color: Colors.black.withOpacity(0.08),
+              color: Colors.black.withValues(alpha: 0.08),
               blurRadius: 10,
-              offset: const Offset(0, -2), // Bayangan mengarah ke atas
+              offset: const Offset(0, -2),
             ),
           ],
         ),
-        // BottomNavigationBar: navigasi standar Material Design 4 tab
+        // Komponen bilah navigasi bawah resmi Flutter[cite: 24]
         child: BottomNavigationBar(
-          currentIndex: _currentIndex, // Tab yang sedang aktif
-          // Event handler saat pengguna mengetuk salah satu tab
+          // Menetapkan indeks tombol navigasi yang sedang aktif tersorot[cite: 24]
+          currentIndex: _currentIndex,
+          // Fungsi callback yang dipicu secara otomatis saat mahasiswa/pengguna menyentuh tab[cite: 24]
           onTap: (index) {
-            // setState: perbarui indeks aktif dan render ulang halaman
             setState(() {
-              _currentIndex =
-                  index; // Ubah _currentIndex sesuai tab yang diketuk
+              // Memperbarui variabel indeks aktif untuk memicu render ulang Scaffold body[cite: 24]
+              _currentIndex = index;
             });
           },
-          type: BottomNavigationBarType.fixed, // Kunci lebar 4 tab agar stabil
-          backgroundColor: Colors.white, // Latar bilah navigasi: putih
-          selectedItemColor: const Color(
-            0xFF1E3A8A,
-          ), // Warna tab aktif: Biru Navy
-          unselectedItemColor: Colors.grey.shade500, // Warna tab pasif: abu-abu
+          // Memastikan seluruh 4 label dan ikon menu tetap statis dan terlihat jelas tanpa bergeser[cite: 24]
+          type: BottomNavigationBarType.fixed,
+          backgroundColor: Colors.white,
+          // Warna tema utama Navy (#1E3A8A) saat tab dalam kondisi aktif dipilih[cite: 24]
+          selectedItemColor: const Color(0xFF1E3A8A),
+          // Warna abu-abu netral untuk tab yang sedang tidak aktif[cite: 24]
+          unselectedItemColor: Colors.grey.shade500,
+          // Format tipografi label teks tab yang sedang aktif[cite: 24, 25]
           selectedLabelStyle: const TextStyle(
             fontWeight: FontWeight.bold,
             fontSize: 11,
-          ), // Gaya teks aktif tebal
-          unselectedLabelStyle: const TextStyle(
-            fontSize: 10,
-          ), // Gaya teks pasif
-          // --- DAFTAR ITEM NAVIGASI BAWAH (4 TAB MENU UTAMA) ---
+          ),
+          // Format tipografi label teks tab yang tidak aktif[cite: 25]
+          unselectedLabelStyle: const TextStyle(fontSize: 10),
+          // Daftar 4 tombol navigasi beserta ikon dan label teksnya[cite: 25]
           items: const [
-            // Tab 1: Beranda Toko
+            // Item Tab 0: Menu Beranda[cite: 25]
             BottomNavigationBarItem(
-              icon: Icon(Icons.storefront_outlined), // Ikon pasif (outline)
-              activeIcon: Icon(Icons.storefront), // Ikon aktif (solid)
-              label: 'Beranda', // Label menu
+              icon: Icon(Icons.storefront_outlined),
+              activeIcon: Icon(Icons.storefront),
+              label: 'Beranda',
             ),
-            // Tab 2: Kasir POS
+            // Item Tab 1: Menu Kasir[cite: 25]
             BottomNavigationBarItem(
               icon: Icon(Icons.shopping_cart_outlined),
               activeIcon: Icon(Icons.shopping_cart),
               label: 'Kasir',
             ),
-            // Tab 3: Riwayat Transaksi & Laporan
+            // Item Tab 2: Menu Riwayat Transaksi[cite: 25]
             BottomNavigationBarItem(
               icon: Icon(Icons.receipt_long_outlined),
               activeIcon: Icon(Icons.receipt_long),
               label: 'Riwayat',
             ),
-            // Tab 4: Profil Toko & Pengaturan
+            // Item Tab 3: Menu Toko & Staf Karyawan[cite: 25]
             BottomNavigationBarItem(
               icon: Icon(Icons.store_outlined),
               activeIcon: Icon(Icons.store),
