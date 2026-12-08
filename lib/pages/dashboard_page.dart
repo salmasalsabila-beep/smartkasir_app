@@ -2,9 +2,11 @@
 import 'package:flutter/material.dart';
 // Mengimpor format mata uang
 import 'package:intl/intl.dart';
+
 // Mengimpor model data, database helper, dan formulir produk
 import '../models/produk.dart';
 import '../helpers/database_helper.dart';
+import '../helpers/thermal_receipt_helper.dart';
 import 'form_produk_page.dart';
 import 'kelola_pelanggan_page.dart';
 
@@ -82,7 +84,7 @@ class _DashboardPageState extends State<DashboardPage> {
           ],
         ),
         content: Text(
-          'Apakah Anda yakin ingin menghapus "${item.nama}" dari database SQLite? Data yang dihapus tidak dapat dipulihkan kembali.',
+          'Apakah Anda yakin ingin menghapus \"${item.nama}\" dari database SQLite? Data yang dihapus tidak dapat dipulihkan kembali.',
         ),
         actions: [
           TextButton(
@@ -99,7 +101,7 @@ class _DashboardPageState extends State<DashboardPage> {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                   content: Text(
-                    'Produk "${item.nama}" berhasil dihapus dari database!',
+                    'Produk \"${item.nama}\" berhasil dihapus dari database!',
                   ),
                   backgroundColor: Colors.red.shade700,
                   behavior: SnackBarBehavior.floating,
@@ -177,25 +179,15 @@ class _DashboardPageState extends State<DashboardPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // 1. FOTO PRODUK (TINGGI 105 SERAGAM)
+          // 1. FOTO PRODUK (TINGGI 105 SERAGAM — MENDUKUNG KAMERA BASE64 & URL WEB)
           ClipRRect(
             borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
             child: Stack(
               children: [
-                Image.network(
+                ThermalReceiptHelper.buildProductImage(
                   item.gambarUrl,
                   height: 105,
                   width: double.infinity,
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) => Container(
-                    height: 105,
-                    color: Colors.grey.shade200,
-                    child: const Icon(
-                      Icons.fastfood,
-                      size: 36,
-                      color: Colors.grey,
-                    ),
-                  ),
                 ),
                 // Badge diskon promo
                 if (item.diskonPersen > 0)
@@ -224,6 +216,7 @@ class _DashboardPageState extends State<DashboardPage> {
               ],
             ),
           ),
+
           // 2. DESKRIPSI & HARGA PRODUK (RAPAT & PROPORSIONAL)
           Padding(
             padding: const EdgeInsets.fromLTRB(8, 6, 8, 0),
@@ -254,6 +247,7 @@ class _DashboardPageState extends State<DashboardPage> {
             ),
           ),
           const Spacer(),
+
           // 3. BARIS TOMBOL AKSI CRUD (EDIT, HAPUS, & TAMBAH KE CART)
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
@@ -443,10 +437,7 @@ class _DashboardPageState extends State<DashboardPage> {
                     },
                     borderRadius: BorderRadius.circular(10),
                     child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        vertical: 8,
-                        horizontal: 12,
-                      ),
+                      padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(10),
@@ -455,11 +446,7 @@ class _DashboardPageState extends State<DashboardPage> {
                       child: const Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(
-                            Icons.people_alt_outlined,
-                            size: 18,
-                            color: Color(0xFF1E3A8A),
-                          ),
+                          Icon(Icons.people_alt_outlined, size: 18, color: Color(0xFF1E3A8A)),
                           SizedBox(width: 8),
                           Text(
                             'Kelola Pelanggan',
@@ -480,18 +467,13 @@ class _DashboardPageState extends State<DashboardPage> {
                     onTap: () async {
                       final refresh = await Navigator.push(
                         context,
-                        MaterialPageRoute(
-                          builder: (context) => const FormProdukPage(),
-                        ),
+                        MaterialPageRoute(builder: (context) => const FormProdukPage()),
                       );
                       if (refresh == true) _muatDataProduk();
                     },
                     borderRadius: BorderRadius.circular(10),
                     child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        vertical: 8,
-                        horizontal: 12,
-                      ),
+                      padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
                       decoration: BoxDecoration(
                         color: const Color(0xFF1E3A8A),
                         borderRadius: BorderRadius.circular(10),
@@ -499,11 +481,7 @@ class _DashboardPageState extends State<DashboardPage> {
                       child: const Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(
-                            Icons.add_box_outlined,
-                            size: 18,
-                            color: Colors.white,
-                          ),
+                          Icon(Icons.add_box_outlined, size: 18, color: Colors.white),
                           SizedBox(width: 8),
                           Text(
                             'Tambah Produk',
@@ -642,7 +620,7 @@ class _DashboardPageState extends State<DashboardPage> {
                         const SizedBox(height: 10),
                         Text(
                           _keywordPencarian.isNotEmpty
-                              ? 'Produk "$_keywordPencarian" tidak ditemukan.'
+                              ? 'Produk \"$_keywordPencarian\" tidak ditemukan.'
                               : 'Belum ada produk pada kategori ini.',
                           style: TextStyle(
                             color: Colors.grey.shade600,

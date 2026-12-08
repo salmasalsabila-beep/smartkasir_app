@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 // Mengimpor database helper dan halaman jalan pintas menu
-import '../helpers/database_helper.dart';
 import 'kelola_karyawan_page.dart';
 import 'kelola_pelanggan_page.dart';
 
@@ -53,9 +52,7 @@ class _ProfilTokoPageState extends State<ProfilTokoPage> {
           prefs.getString('alamat_toko') ??
           'Jl. Brigjend H. Hasan Basry, Banjarmasin';
       _noWaController.text = prefs.getString('no_wa') ?? '081234567890';
-      _footerController.text =
-          prefs.getString('footer_struk') ??
-          'Terima Kasih Atas Kunjungan Anda! Barang yang sudah dibeli tidak dapat ditukar.';
+      _footerController.text = prefs.getString('footer_struk') ?? 'Terima Kasih Atas Kunjungan Anda! Barang yang sudah dibeli tidak dapat ditukar.';
       _activeCashierName =
           prefs.getString('active_cashier_name') ?? 'Belum Ditentukan';
     });
