@@ -1,4 +1,4 @@
-﻿// Helper Utilitas Minggu 15: Render Foto Produk (Base64/Network),
+// Helper Utilitas Minggu 15: Render Foto Produk (Base64/Network),
 // Generator Struk Thermal 58mm (ESC/POS 32 Karakter), & Ekspor Laporan CSV
 import 'dart:convert';
 import 'package:flutter/material.dart';
@@ -52,7 +52,7 @@ class ThermalReceiptHelper {
           height: height,
           width: width,
           fit: fit,
-          errorBuilder: (_, __, ___) => fallbackBox,
+          errorBuilder: (_, _, _) => fallbackBox,
         );
       } catch (_) {
         return fallbackBox;
@@ -65,7 +65,7 @@ class ThermalReceiptHelper {
       height: height,
       width: width,
       fit: fit,
-      errorBuilder: (_, __, ___) => fallbackBox,
+      errorBuilder: (_, _, _) => fallbackBox,
     );
   }
 

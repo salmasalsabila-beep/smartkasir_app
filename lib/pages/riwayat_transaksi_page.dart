@@ -390,7 +390,7 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     itemCount: daftar.length,
-                    separatorBuilder: (_, __) => const SizedBox(height: 10),
+                    separatorBuilder: (_, _) => const SizedBox(height: 10),
                     itemBuilder: (context, index) {
                       final trx = daftar[index];
                       return Card(

@@ -84,7 +84,7 @@ class _DashboardPageState extends State<DashboardPage> {
           ],
         ),
         content: Text(
-          'Apakah Anda yakin ingin menghapus \"${item.nama}\" dari database SQLite? Data yang dihapus tidak dapat dipulihkan kembali.',
+          'Apakah Anda yakin ingin menghapus "${item.nama}" dari database SQLite? Data yang dihapus tidak dapat dipulihkan kembali.',
         ),
         actions: [
           TextButton(
@@ -101,7 +101,7 @@ class _DashboardPageState extends State<DashboardPage> {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                   content: Text(
-                    'Produk \"${item.nama}\" berhasil dihapus dari database!',
+                    'Produk "${item.nama}" berhasil dihapus dari database!',
                   ),
                   backgroundColor: Colors.red.shade700,
                   behavior: SnackBarBehavior.floating,
@@ -620,7 +620,7 @@ class _DashboardPageState extends State<DashboardPage> {
                         const SizedBox(height: 10),
                         Text(
                           _keywordPencarian.isNotEmpty
-                              ? 'Produk \"$_keywordPencarian\" tidak ditemukan.'
+                              ? 'Produk "$_keywordPencarian" tidak ditemukan.'
                               : 'Belum ada produk pada kategori ini.',
                           style: TextStyle(
                             color: Colors.grey.shade600,

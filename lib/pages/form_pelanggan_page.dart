@@ -43,7 +43,8 @@ class _FormPelangganPageState extends State<FormPelangganPage> {
     final isEdit = widget.pelanggan != null;
 
     // Menghasilkan kode member otomatis jika tambah baru (Contoh: CUST-8492)
-    final autoKode = 'CUST-${DateTime.now().millisecondsSinceEpoch.toString().substring(8)}';
+    final autoKode =
+        'CUST-${DateTime.now().millisecondsSinceEpoch.toString().substring(8)}';
 
     _kodeController = TextEditingController(
       text: isEdit ? widget.pelanggan!.kodePelanggan : autoKode,
@@ -94,7 +95,9 @@ class _FormPelangganPageState extends State<FormPelangganPage> {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
-              content: Text('Layanan GPS perangkat belum aktif. Silakan aktifkan GPS Anda.'),
+              content: Text(
+                'Layanan GPS perangkat belum aktif. Silakan aktifkan GPS Anda.',
+              ),
               backgroundColor: Colors.orange,
             ),
           );
@@ -127,7 +130,9 @@ class _FormPelangganPageState extends State<FormPelangganPage> {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
-              content: Text('Izin lokasi ditolak permanen. Buka pengaturan aplikasi untuk mengizinkan.'),
+              content: Text(
+                'Izin lokasi ditolak permanen. Buka pengaturan aplikasi untuk mengizinkan.',
+              ),
               backgroundColor: Colors.red,
             ),
           );
@@ -138,7 +143,9 @@ class _FormPelangganPageState extends State<FormPelangganPage> {
 
       // 4. Mengunci titik koordinat posisi saat ini dengan akurasi tinggi
       Position position = await Geolocator.getCurrentPosition(
-        desiredAccuracy: LocationAccuracy.high,
+        locationSettings: const LocationSettings(
+          accuracy: LocationAccuracy.high,
+        ),
       );
 
       // 5. Mengisi field teks koordinat secara otomatis
@@ -262,7 +269,10 @@ class _FormPelangganPageState extends State<FormPelangganPage> {
                     Expanded(
                       child: Text(
                         'Rekam nomor WhatsApp untuk pengiriman nota digital dan simpan titik koordinat GPS untuk rute pengantaran pesanan.',
-                        style: TextStyle(fontSize: 12, color: Color(0xFF334155)),
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: Color(0xFF334155),
+                        ),
                       ),
                     ),
                   ],
@@ -334,7 +344,8 @@ class _FormPelangganPageState extends State<FormPelangganPage> {
                 maxLines: 2,
                 decoration: const InputDecoration(
                   labelText: 'Alamat Domisili / Pengantaran Barang *',
-                  hintText: 'Contoh: Jl. Kayu Tangi 1 Jalur 2 No. 15, Banjarmasin',
+                  hintText:
+                      'Contoh: Jl. Kayu Tangi 1 Jalur 2 No. 15, Banjarmasin',
                   prefixIcon: Icon(Icons.home_outlined),
                   border: OutlineInputBorder(),
                 ),
@@ -377,7 +388,10 @@ class _FormPelangganPageState extends State<FormPelangganPage> {
                       const SizedBox(height: 6),
                       const Text(
                         'Ambil posisi saat ini jika Anda berada di lokasi fisik rumah/toko pelanggan:',
-                        style: TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: Color(0xFF64748B),
+                        ),
                       ),
                       const SizedBox(height: 10),
 
@@ -400,7 +414,9 @@ class _FormPelangganPageState extends State<FormPelangganPage> {
                               : 'Ambil Koordinat GPS Saat Ini',
                         ),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF0D9488), // Teal Aksen
+                          backgroundColor: const Color(
+                            0xFF0D9488,
+                          ), // Teal Aksen
                           foregroundColor: Colors.white,
                           padding: const EdgeInsets.symmetric(vertical: 12),
                           shape: RoundedRectangleBorder(
@@ -416,10 +432,11 @@ class _FormPelangganPageState extends State<FormPelangganPage> {
                           Expanded(
                             child: TextFormField(
                               controller: _latitudeController,
-                              keyboardType: const TextInputType.numberWithOptions(
-                                decimal: true,
-                                signed: true,
-                              ),
+                              keyboardType:
+                                  const TextInputType.numberWithOptions(
+                                    decimal: true,
+                                    signed: true,
+                                  ),
                               decoration: const InputDecoration(
                                 labelText: 'Latitude',
                                 hintText: '-3.298280',
@@ -432,10 +449,11 @@ class _FormPelangganPageState extends State<FormPelangganPage> {
                           Expanded(
                             child: TextFormField(
                               controller: _longitudeController,
-                              keyboardType: const TextInputType.numberWithOptions(
-                                decimal: true,
-                                signed: true,
-                              ),
+                              keyboardType:
+                                  const TextInputType.numberWithOptions(
+                                    decimal: true,
+                                    signed: true,
+                                  ),
                               decoration: const InputDecoration(
                                 labelText: 'Longitude',
                                 hintText: '114.588820',
@@ -466,7 +484,10 @@ class _FormPelangganPageState extends State<FormPelangganPage> {
                 ),
                 child: Text(
                   isEdit ? 'Perbarui Data Pelanggan' : 'Simpan Pelanggan Baru',
-                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
             ],

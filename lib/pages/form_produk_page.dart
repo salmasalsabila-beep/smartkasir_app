@@ -164,8 +164,8 @@ class _FormProdukPageState extends State<FormProdukPage> {
         SnackBar(
           content: Text(
             _isEditMode
-                ? 'Data produk \"${produkData.nama}\" berhasil diperbarui!'
-                : 'Produk \"${produkData.nama}\" berhasil disimpan ke SQLite!',
+                ? 'Data produk "${produkData.nama}" berhasil diperbarui!'
+                : 'Produk "${produkData.nama}" berhasil disimpan ke SQLite!',
           ),
           backgroundColor: const Color(0xFF1E3A8A),
           behavior: SnackBarBehavior.floating,
@@ -396,8 +396,9 @@ class _FormProdukPageState extends State<FormProdukPage> {
                       validator: (val) {
                         if (val == null || val.isEmpty) return 'Wajib diisi';
                         if (double.tryParse(val) == null ||
-                            double.parse(val) <= 0)
+                            double.parse(val) <= 0) {
                           return 'Harus > 0';
+                        }
                         return null;
                       },
                     ),
